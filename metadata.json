@@ -1,0 +1,6 @@
+{
+  "name": "Angan & Arch",
+  "description": "Interior design studio creating calm, functional homes, kitchens, and workspaces crafted for real living.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-display: var(--font-big-shoulders), "Big Shoulders Display", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-public-sans), "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: #ffffff;
+  --color-surface: #f8f8f7;
+  --color-ink: #151515;
+  --color-muted: #6b6b6b;
+}
+
+@layer base {
+  html {
+    background-color: #ffffff;
+    color: #151515;
+    font-family: var(--font-public-sans), "Public Sans", ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #ffffff;
+    color: #151515;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-big-shoulders), "Big Shoulders Display", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 300;
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #151515;
+    outline-offset: 3px;
+  }
+}
+
+.studio-container {
+  width: 100%;
+  max-width: 1760px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 4vw;
+  padding-right: 4vw;
+}
+
+.type-hero {
+  font-family: var(--font-big-shoulders), "Big Shoulders Display", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(3.1rem, 7.8vw, 9.375rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.type-section {
+  font-family: var(--font-big-shoulders), "Big Shoulders Display", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(2.65rem, 5vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+
+.type-footer-giant {
+  font-family: var(--font-big-shoulders), "Big Shoulders Display", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(2.9rem, 5.2vw, 5.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+}
+
+.type-body {
+  font-size: clamp(0.96rem, 0.94rem + 0.18vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Rolling upward button label animation */
+.pill-btn-text {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.pill-btn-text > span {
+  display: block;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pill-btn-text > span:last-child {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+}
+
+.group:hover .pill-btn-text > span,
+.group:focus-visible .pill-btn-text > span {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pill-btn-text > span {
+    transition: none;
+  }
+  .group:hover .pill-btn-text > span,
+  .group:focus-visible .pill-btn-text > span {
+    transform: none;
+  }
+}
